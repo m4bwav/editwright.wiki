@@ -19,16 +19,16 @@
 python tests/test_ew.py
 ```
 
-26 tests, all invented text written at test time. On the `v0.1.0` checkout on 2026-10-08 they passed on Windows (Python 3.14.6) and on Linux (Python 3.14.4):
+31 tests, all invented text written at test time. On the `v0.1.1` checkout on 2026-10-09 they passed on Windows (Python 3.14.6) and on Linux (Python 3.14.4):
 
 <!-- outputs: skip (unittest prints a timing) -->
 ```text
-Ran 26 tests in 0.127s
+Ran 31 tests in 0.141s
 
 OK
 ```
 
-They cover the cleanup rules and the check that no word changes. They cover how each kind of change is counted, intake and check (with `--against`), and suggest refusing bad quotes. They cover every apply refusal, author text and the copy check, the nonfiction allowance and override. The rest cover the `.docx` export, `.docx` sources, feedback, chunks and stats.
+They cover the cleanup rules and the check that no word changes. They cover how each kind of change is counted, intake and check (with `--against`), and suggest refusing bad quotes. Suggest is tested for saving the valid items of a file and skipping saved ones on a second run, and intake for writing nothing when it refuses. They cover every apply refusal, author text and the copy check, the nonfiction allowance and override. The rest cover the `.docx` export, `.docx` sources, feedback, chunks and stats.
 
 The CI workflow (`.github/workflows/tests.yml`) runs them on Ubuntu, macOS and Windows with Python 3.9 and 3.14. It also checks that `ew.py --version` answers from a clean checkout, and runs the size budget and the zip build.
 
@@ -44,14 +44,14 @@ python scripts/budget.py
 
 ```text
 description characters (always loaded; harness cuts at 1,536)       979  green<=1100  yellow<=1400  green  
-SKILL.md tokens (loaded on every use)                              2050  green<=2500  yellow<=3500  green  
+SKILL.md tokens (loaded on every use)                              2066  green<=2500  yellow<=3500  green  
 largest kb or reference file tokens (loaded on demand)             1253  green<=1500  yellow<=2000  green  fiction.md
-installed skill folder KB                                           157  green<=300   yellow<=600   green  
-tracked repository KB                                               382  green<=1024  yellow<=3072  green  
+installed skill folder KB                                           170  green<=300   yellow<=600   green  
+tracked repository KB                                               551  green<=1024  yellow<=3072  green  
 budget: GREEN
 ```
 
-That is the `v0.1.0` checkout on 2026-10-08. Tokens are estimated as bytes divided by four. `AGENTS.md` also keeps `SKILL.md` under 200 lines and each kb file under 6,000 bytes.
+That is the `v0.1.1` checkout on 2026-10-09. Tokens are estimated as bytes divided by four. `AGENTS.md` also keeps `SKILL.md` under 200 lines and each kb file under 6,000 bytes.
 
 ## The zip for claude.ai
 
@@ -59,7 +59,7 @@ That is the `v0.1.0` checkout on 2026-10-08. Tokens are estimated as bytes divid
 python scripts/package.py
 ```
 
-It writes `dist/editwright.zip` with the skill folder under one `editwright/` top folder, after checking that `SKILL.md`'s frontmatter has only keys claude.ai accepts. On the `v0.1.0` checkout it wrote 21 files, 65 KB.
+It writes `dist/editwright.zip` with the skill folder under one `editwright/` top folder, after checking that `SKILL.md`'s frontmatter has only keys claude.ai accepts. On the `v0.1.1` checkout it wrote 21 files, 70 KB.
 
 ## Evals
 
@@ -80,7 +80,7 @@ The eval suite proves the skill triggers and acts, on evidence outside the trans
 claude plugin eval . --no-publish --trust-plugin --case "trigger-*"
 ```
 
-Cases that need Bash run under WSL2 or Linux. The 0.1.0 release notes report 9 of 9 cases passing with `claude plugin eval` 2.1.281. They also compare runs with the skill and without it. With it, the four action and outcome cases scored 1.00, 0.92, 1.00 and 1.00. Without it, they scored 0.29, 0.75, 0.00 and 0.67. The evals were not rerun for these pages. The `TESTS.md` inside the 0.1.0 release still shows the scaffold entry ("not yet run", 0/0); the run is recorded in the release notes.
+Cases that need Bash run under WSL2 or Linux. The 0.1.0 release notes report 9 of 9 cases passing with `claude plugin eval` 2.1.281. They also compare runs with the skill and without it. With it, the four action and outcome cases scored 1.00, 0.92, 1.00 and 1.00. Without it, they scored 0.29, 0.75, 0.00 and 0.67. The 0.1.1 release notes report 9 of 9 again. Since 0.1.1 the Bash cases run with 30 turns and 600 seconds each. The evals were not rerun for these pages. The `TESTS.md` in the 0.1.1 release records the 9 of 9 run; the one in 0.1.0 still showed the scaffold entry ("not yet run", 0/0).
 
 The manifest check:
 
@@ -88,7 +88,7 @@ The manifest check:
 claude plugin validate .
 ```
 
-It passed on the `v0.1.0` checkout on 2026-10-08.
+It passed on the `v0.1.1` checkout on 2026-10-09.
 
 ## Prose
 

@@ -8,11 +8,15 @@ Because then the sentence would be the AI's, not yours. Anything that needs new 
 
 ## Which changes can it make without me writing anything?
 
-Typo and spelling fixes, tense and inflection fixes of your own word, punctuation, cuts and reorders. They add no words you did not write, so the ledger counts zero. See [Suggestion format](Suggestion-Format#what-may-be-a-change).
+Typo and spelling fixes, tense and inflection fixes of your own word, punctuation, cuts and reorders. Since 0.1.1, also fixes between words people often confuse, and a swap to a word you wrote close by. They add no words you did not write, so the ledger counts zero. See [Suggestion format](Suggestion-Format#what-may-be-a-change).
 
 ## Can I copy the wording from a suggestion's options?
 
-You can, but it still counts as AI-written. `apply` checks your text against the words that suggestion offered. One gap in 0.1.0: that check skips common short words such as "the" and "will". So a copied phrase can count lower than the proposal it came from. See [Provenance and AI-text rules](Provenance-and-AI-Text-Rules#copying-a-suggestion).
+You can, but it still counts as AI-written. `apply` checks your text against the words that suggestion offered. Since 0.1.1, common short words such as "the" and "will" count too when they sit in a run of three or more copied words. So a copied phrase counts the same as the proposal. See [Provenance and AI-text rules](Provenance-and-AI-Text-Rules#copying-a-suggestion).
+
+## Suggest refused one of my suggestions. Were the others lost?
+
+No. Since 0.1.1, `suggest` saves the items that pass and lists the refused ones by item number. Fix those and run it again with the same file. A quote must match the text exactly, curly quotes and apostrophes included. See [Suggestion format](Suggestion-Format#when-a-quote-is-not-found), which also notes two faults in how 0.1.1 skips items it already saved.
 
 ## Why was my apply refused?
 
@@ -60,7 +64,7 @@ In the works store on your machine, `~/editwright-works` unless you point it els
 
 ## A refused PDF intake left a folder behind
 
-In 0.1.0, `intake` copies the file before it finds it cannot read it, so a refused intake leaves a job folder with only the copy. Delete it by hand. See [Works store and privacy](Works-Store-and-Privacy#what-is-in-it).
+In 0.1.0, `intake` copied the file before it found it could not read it, so a refused intake left a job folder with only the copy. Delete such a folder by hand. Since 0.1.1 a refused intake writes nothing. See [Works store and privacy](Works-Store-and-Privacy#what-is-in-it).
 
 ## Does it remember what I like?
 

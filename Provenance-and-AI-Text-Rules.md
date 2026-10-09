@@ -8,6 +8,9 @@ editwright keeps a provenance ledger for every job: the words any change would b
 - cuts: deleting words adds none
 - punctuation changes
 - a spelling or inflection correction of a word the author wrote. It must start with the same letter (or the first two letters swapped). It may differ by one letter edit in words of up to four letters, and by two in longer ones.
+- a change between two forms of one irregular word, such as "says" to "said" or "are" to "were" (since 0.1.1)
+- a change between two words people often type for each other, such as "road" to "rode" or "your" to "you're" (since 0.1.1)
+- a one-for-one swap to a word the author wrote in the same paragraph or the one on either side, such as "blanks" to "planks" (since 0.1.1). The word must be longer than three letters and not a common word. The ledger marks it "(the author's word nearby)". A word added without one taken out still counts as AI-written.
 - words the author types with `--author-text`, unless they copy the suggestion's own wording (below)
 
 Every other word is AI-written. Three cases, run through the script's own counting function:
@@ -27,10 +30,10 @@ Words the author types for a query are the author's. Words they copy from the sa
 
 ```console
 $ python3 ew.py --works works apply the-salt-road --accept S-004 --author-text S-004="the way mules will"
-refused: these changes bring in 1 AI-written words (0.75%), over the limit (0 words / 0.0% for short-story in human-authored mode). Carrying AI words: S-004. Ask the author to write those words (--author-text) or to drop them; nothing applied.
+refused: these changes bring in 3 AI-written words (2.26%), over the limit (0 words / 0.0% for short-story in human-authored mode). Carrying AI words: S-004. Ask the author to write those words (--author-text) or to drop them; nothing applied.
 ```
 
-It was refused, but note the count: 1 word, where the same proposal counted 3 before. The copy check leaves out common short words ("the", "will" and others on the script's stop list), so only "way" was counted. Under a 0-word limit the copy is still refused; under the nonfiction allowance a copied phrase can count lower than the proposal it came from.
+It was refused, and the count is 3 words, the same as the proposal. Common short words such as "the" and "will" count when they sit in a run of three or more words copied from the suggestion. In 0.1.0 the check skipped them, so this copy counted 1 word and a copied phrase could count lower than the proposal it came from.
 
 ## The limits
 

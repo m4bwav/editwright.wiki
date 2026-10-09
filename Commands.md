@@ -1,4 +1,4 @@
-`ew.py` is the script the agent runs for everything that is counting or bookkeeping. It sits in the skill at `scripts/ew.py`. Every example below was run in order, as one job, against the 0.1.0 release on Linux in a folder named `/tmp/demo`. On Windows, run `python` instead of `python3`; paths print with `\`.
+`ew.py` is the script the agent runs for everything that is counting or bookkeeping. It sits in the skill at `scripts/ew.py`. Every example below was run in order, as one job, against the 0.1.1 release on Linux in a folder named `/tmp/demo`. On Windows, run `python` instead of `python3`; paths print with `\`.
 
 ## Usage
 
@@ -55,7 +55,7 @@ Snapshots and hashes the source, then writes `clean.md`, `cleanup-log.md`, `sour
 
 ```console
 $ python3 ew.py --works works intake story.md --work the-salt-road --title "The Salt Road" --author "Test Author" --genre short-story --level full
-job: works/the-salt-road/jobs/20261008-1-full
+job: works/the-salt-road/jobs/20261009-1-full
 source sha256: cdfeb8dcbc53776821db0c623bac936ce182c087ee6980279f3cdf16854f0aff (snapshot source.md, read-only)
 clean.md: 133 words, 9 paragraphs; cleanup rules applied: 2 (cleanup-log.md); word check passed
 mode: human-authored; AI-word limit for short-story: 0 words / 0.0%
@@ -82,7 +82,7 @@ A PDF or EPUB is refused on its own ([How it works](How-It-Works#inputs-it-reads
 
 ```console
 $ touch essay.pdf && cp essay.md extracted.md && python3 ew.py --works works intake essay.pdf --text extracted.md --work essay-pdf --genre nonfiction
-job: works/essay-pdf/jobs/20261008-1-full
+job: works/essay-pdf/jobs/20261009-1-full
 source sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (snapshot source.pdf, read-only)
 clean.md: 136 words, 4 paragraphs; cleanup rules applied: 0 (cleanup-log.md); word check passed
 mode: human-authored; AI-word limit for nonfiction: 50 words / 1.0%
@@ -151,7 +151,7 @@ Splits `clean.md` into chunks of whole paragraphs for long manuscripts, starting
 
 ```console
 $ python3 ew.py --works works chunk the-salt-road --max-words 60 --min-words 20
-3 chunks in /tmp/demo/works/the-salt-road/jobs/20261008-1-full/chunks (max 60 words each); index chunks/INDEX.md
+3 chunks in /tmp/demo/works/the-salt-road/jobs/20261009-1-full/chunks (max 60 words each); index chunks/INDEX.md
 ```
 
 ```console
@@ -169,12 +169,14 @@ Each chunk holds whole paragraphs; paragraph numbers match clean.md. Summarise e
 
 ## suggest
 
-Validates a JSON list of suggestions and adds them to the job. Every quote must be found verbatim in `clean.md`; if one item fails, nothing is saved. The format is on [Suggestion format](Suggestion-Format), with the six suggestions used here.
+Validates a JSON list of suggestions and adds them to the job. Every quote must be found verbatim in `clean.md`. Items that pass are saved; items that fail are listed by number, and the command exits 1. Fix them and run `suggest` again with the same file: items already saved are skipped. In 0.1.0 one bad item meant nothing was saved. The format is on [Suggestion format](Suggestion-Format), with the six suggestions used here.
 
 ```console
 $ python3 ew.py --works works suggest the-salt-road bad.json
-refused 1 suggestion(s); nothing saved:
-  - quote not found in the text: 'She saw the cart standing empty by the barn.'
+added 0 suggestion(s), 0 in total; 0 carry AI-written words
+refused 1 suggestion(s) (the others were saved); fix these and run suggest again with the same file:
+  - item 1: quote not found in the text: 'She saw the cart standing empty by the barn.'
+quotes must match `ew.py show` exactly, curly quotes and apostrophes included
 $ echo $?
 1
 ```
@@ -193,7 +195,7 @@ Rewrites `suggestions.md`, `review.md` and the ledger from `suggestions.json`.
 
 ```console
 $ python3 ew.py --works works render the-salt-road
-wrote suggestions.md, review.md, provenance-ledger.md and provenance.json in /tmp/demo/works/the-salt-road/jobs/20261008-1-full
+wrote suggestions.md, review.md, provenance-ledger.md and provenance.json in /tmp/demo/works/the-salt-road/jobs/20261009-1-full
 ```
 
 ## ledger
@@ -203,7 +205,7 @@ Prints the ledger's totals. With `--accept`, it checks a set of IDs against the 
 ```console
 $ python3 ew.py --works works ledger the-salt-road
 piece 133 words; all proposed changes: 3 AI-written words (2.26%); applied: 0 (0.00%)
-ledger: /tmp/demo/works/the-salt-road/jobs/20261008-1-full/provenance-ledger.md
+ledger: /tmp/demo/works/the-salt-road/jobs/20261009-1-full/provenance-ledger.md
 ```
 
 ```console
@@ -243,7 +245,7 @@ Here the author accepts the typo fix, the cut and the tense fix, and writes thei
 
 ```console
 $ python3 ew.py --works works apply the-salt-road --accept S-001,S-002,S-003,S-005 --author-text S-005="She knew then that the stranger was her cousin."
-applied 4 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261008-1-full/edited.md (changelog edited-changelog.md)
+applied 4 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261009-1-full/edited.md (changelog edited-changelog.md)
 AI-written words in this file: 0 (0.00%); within the limit (0 words / 0.0%)
 the source was not touched; run `ew.py check` to confirm
 ```
@@ -259,10 +261,10 @@ From clean.md (sha256 4e90b819b5cbdf42). Only the IDs the author accepted were a
 | S-001 | P5 | teh | the | corrected teh>the | nobody: author's own words |
 | S-003 | P8 | walks | walked | corrected walks>walked | nobody: author's own words |
 | S-002 | P8 | very hard,  | (cut) | a cut, no new words; removed very, hard | nobody: author's own words |
-| S-005 | P9 | She realized the stranger was her cousin. | She knew then that the stranger was her cousin. | removed realized; AI-written: knew then that (3) | author |
+| S-005 | P9 | She realized the stranger was her cousin. | She knew then that the stranger was her cousin. | the author wrote 3 new word(s) | author |
 ```
 
-In the S-005 row, the "Words" column calls the new words "AI-written" because it describes only what changed; the last column and the totals count them as the author's. The edited file:
+In the S-005 row, the "Words" column counts the words the author typed. (In 0.1.0 it called them "AI-written", though the last column and the totals said author.) The edited file:
 
 ```console
 $ cat works/the-salt-road/jobs/*/edited.md
@@ -289,7 +291,7 @@ Each `apply` builds a fresh file from `clean.md`; it does not build on the last 
 
 ```console
 $ python3 ew.py --works works apply the-salt-road --accept S-001 --docx && ls works/the-salt-road/jobs/*/ | grep edited-3
-applied 1 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261008-1-full/edited-3.md (changelog edited-3-changelog.md)
+applied 1 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261009-1-full/edited-3.md (changelog edited-3-changelog.md)
 AI-written words in this file: 0 (0.00%); within the limit (0 words / 0.0%)
 the source was not touched; run `ew.py check` to confirm
 edited-3-changelog.md
@@ -303,7 +305,7 @@ Writes `review.docx`: `clean.md` with each proposed change as a Word tracked cha
 
 ```console
 $ python3 ew.py --works works export the-salt-road
-wrote /tmp/demo/works/the-salt-road/jobs/20261008-1-full/review.docx: 4 tracked suggestion(s) and 5 comment(s) on a copy of clean.md
+wrote /tmp/demo/works/the-salt-road/jobs/20261009-1-full/review.docx: 4 tracked suggestion(s) and 5 comment(s) on a copy of clean.md
 left out (they overlap an earlier change; they are in suggestions.md): S-002
 open it in Word, or upload it to Google Drive and open with Google Docs; accepting there is the author's act
 ```
@@ -346,7 +348,7 @@ Turns human-authored mode off for one job, quoting the user. See [How it works](
 
 ```console
 $ python3 ew.py --works works apply the-salt-road --accept S-004
-applied 1 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261008-1-full/edited-2.md (changelog edited-2-changelog.md)
+applied 1 change(s) to a copy: /tmp/demo/works/the-salt-road/jobs/20261009-1-full/edited-2.md (changelog edited-2-changelog.md)
 AI-written words in this file: 3 (2.26%); allowed (human-authored mode overridden for this job: rewrite it freely, this one is a practice piece)
 the source was not touched; run `ew.py check` to confirm
 ```
@@ -362,10 +364,10 @@ A summary of a job.
 
 ```console
 $ python3 ew.py --works works status the-salt-road
-job 20261008-1-full: The Salt Road (short-story, full), 133 words, mode human-authored
+job 20261009-1-full: The Salt Road (short-story, full), 133 words, mode human-authored
 suggestions: 6 (developmental 1, line 2, copy 2, proof 1); applied 1; rejected 2
 files: clean.md, cleanup-log.md, suggestions.json, suggestions.md, review.md, provenance-ledger.md, edited.md
-folder: /tmp/demo/works/the-salt-road/jobs/20261008-1-full
+folder: /tmp/demo/works/the-salt-road/jobs/20261009-1-full
 ```
 
 "applied 1" describes the newest edited file (`edited-2.md`, from the override example), and the files line lists `edited.md` only, not `edited-2.md`.

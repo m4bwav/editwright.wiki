@@ -29,7 +29,7 @@ $ python3 ew.py author "Test Author"
 no preferences yet for Test Author (/tmp/demo/home/editwright-works/authors)
 ```
 
-The README names 2, 4 and 5. The `--works` option, the config file in the current folder and `EDITWRIGHT_CONFIG` come from the script's own lookup (`works_root` in `ew.py`, 0.1.0). Point the store at a private folder that is backed up. Keep it out of any public repository: the editwright repository's own `.gitignore` lists `works/`, `editwright-works/` and `.editwright.json` for that reason.
+The README names all five since 0.1.1 (the 0.1.0 README named only 2, 4 and 5). They come from the script's own lookup (`works_root` in `ew.py`). Point the store at a private folder that is backed up. Keep it out of any public repository: the editwright repository's own `.gitignore` lists `works/`, `editwright-works/` and `.editwright.json` for that reason.
 
 ## What is in it
 
@@ -41,68 +41,64 @@ works
 works/authors
 works/authors/test-author.json
 works/authors/test-author.md
-works/book
-works/book/jobs
-works/book/jobs/20261008-1-full
-works/book/jobs/20261008-1-full/source.pdf
 works/essay
 works/essay-pdf
 works/essay-pdf/jobs
-works/essay-pdf/jobs/20261008-1-full
-works/essay-pdf/jobs/20261008-1-full/clean.md
-works/essay-pdf/jobs/20261008-1-full/cleanup-log.md
-works/essay-pdf/jobs/20261008-1-full/job.json
-works/essay-pdf/jobs/20261008-1-full/notes.md
-works/essay-pdf/jobs/20261008-1-full/source-text.md
-works/essay-pdf/jobs/20261008-1-full/source.pdf
+works/essay-pdf/jobs/20261009-1-full
+works/essay-pdf/jobs/20261009-1-full/clean.md
+works/essay-pdf/jobs/20261009-1-full/cleanup-log.md
+works/essay-pdf/jobs/20261009-1-full/job.json
+works/essay-pdf/jobs/20261009-1-full/notes.md
+works/essay-pdf/jobs/20261009-1-full/source-text.md
+works/essay-pdf/jobs/20261009-1-full/source.pdf
 works/essay-pdf/story-bible.md
 works/essay-pdf/style-sheet.md
 works/essay-pdf/work.json
 works/essay/jobs
-works/essay/jobs/20261008-1-line
-works/essay/jobs/20261008-1-line/clean.md
-works/essay/jobs/20261008-1-line/cleanup-log.md
-works/essay/jobs/20261008-1-line/job.json
-works/essay/jobs/20261008-1-line/notes.md
-works/essay/jobs/20261008-1-line/provenance-ledger.md
-works/essay/jobs/20261008-1-line/provenance.json
-works/essay/jobs/20261008-1-line/review.md
-works/essay/jobs/20261008-1-line/source-text.md
-works/essay/jobs/20261008-1-line/source.md
-works/essay/jobs/20261008-1-line/suggestions.json
-works/essay/jobs/20261008-1-line/suggestions.md
+works/essay/jobs/20261009-1-line
+works/essay/jobs/20261009-1-line/clean.md
+works/essay/jobs/20261009-1-line/cleanup-log.md
+works/essay/jobs/20261009-1-line/job.json
+works/essay/jobs/20261009-1-line/notes.md
+works/essay/jobs/20261009-1-line/provenance-ledger.md
+works/essay/jobs/20261009-1-line/provenance.json
+works/essay/jobs/20261009-1-line/review.md
+works/essay/jobs/20261009-1-line/source-text.md
+works/essay/jobs/20261009-1-line/source.md
+works/essay/jobs/20261009-1-line/suggestions.json
+works/essay/jobs/20261009-1-line/suggestions.md
 works/essay/story-bible.md
 works/essay/style-sheet.md
 works/essay/work.json
 works/last-check.txt
 works/the-salt-road
 works/the-salt-road/jobs
-works/the-salt-road/jobs/20261008-1-full
-works/the-salt-road/jobs/20261008-1-full/chunks
-works/the-salt-road/jobs/20261008-1-full/chunks/001.md
-works/the-salt-road/jobs/20261008-1-full/chunks/002.md
-works/the-salt-road/jobs/20261008-1-full/chunks/003.md
-works/the-salt-road/jobs/20261008-1-full/chunks/INDEX.md
-works/the-salt-road/jobs/20261008-1-full/clean.md
-works/the-salt-road/jobs/20261008-1-full/cleanup-log.md
-works/the-salt-road/jobs/20261008-1-full/edited-2-changelog.md
-works/the-salt-road/jobs/20261008-1-full/edited-2.md
-works/the-salt-road/jobs/20261008-1-full/edited-3-changelog.md
-works/the-salt-road/jobs/20261008-1-full/edited-3.docx
-works/the-salt-road/jobs/20261008-1-full/edited-3.md
-works/the-salt-road/jobs/20261008-1-full/edited-changelog.md
-works/the-salt-road/jobs/20261008-1-full/edited.md
-works/the-salt-road/jobs/20261008-1-full/job.json
-works/the-salt-road/jobs/20261008-1-full/notes.md
-works/the-salt-road/jobs/20261008-1-full/provenance-ledger.md
-works/the-salt-road/jobs/20261008-1-full/provenance.json
-works/the-salt-road/jobs/20261008-1-full/review.docx
-works/the-salt-road/jobs/20261008-1-full/review.md
-works/the-salt-road/jobs/20261008-1-full/source-text.md
-works/the-salt-road/jobs/20261008-1-full/source.md
-works/the-salt-road/jobs/20261008-1-full/stats.json
-works/the-salt-road/jobs/20261008-1-full/suggestions.json
-works/the-salt-road/jobs/20261008-1-full/suggestions.md
+works/the-salt-road/jobs/20261009-1-full
+works/the-salt-road/jobs/20261009-1-full/chunks
+works/the-salt-road/jobs/20261009-1-full/chunks/001.md
+works/the-salt-road/jobs/20261009-1-full/chunks/002.md
+works/the-salt-road/jobs/20261009-1-full/chunks/003.md
+works/the-salt-road/jobs/20261009-1-full/chunks/INDEX.md
+works/the-salt-road/jobs/20261009-1-full/clean.md
+works/the-salt-road/jobs/20261009-1-full/cleanup-log.md
+works/the-salt-road/jobs/20261009-1-full/edited-2-changelog.md
+works/the-salt-road/jobs/20261009-1-full/edited-2.md
+works/the-salt-road/jobs/20261009-1-full/edited-3-changelog.md
+works/the-salt-road/jobs/20261009-1-full/edited-3.docx
+works/the-salt-road/jobs/20261009-1-full/edited-3.md
+works/the-salt-road/jobs/20261009-1-full/edited-changelog.md
+works/the-salt-road/jobs/20261009-1-full/edited.md
+works/the-salt-road/jobs/20261009-1-full/job.json
+works/the-salt-road/jobs/20261009-1-full/notes.md
+works/the-salt-road/jobs/20261009-1-full/provenance-ledger.md
+works/the-salt-road/jobs/20261009-1-full/provenance.json
+works/the-salt-road/jobs/20261009-1-full/review.docx
+works/the-salt-road/jobs/20261009-1-full/review.md
+works/the-salt-road/jobs/20261009-1-full/source-text.md
+works/the-salt-road/jobs/20261009-1-full/source.md
+works/the-salt-road/jobs/20261009-1-full/stats.json
+works/the-salt-road/jobs/20261009-1-full/suggestions.json
+works/the-salt-road/jobs/20261009-1-full/suggestions.md
 works/the-salt-road/story-bible.md
 works/the-salt-road/style-sheet.md
 works/the-salt-road/work.json
@@ -122,7 +118,7 @@ works/the-salt-road/work.json
 
 So the store holds full copies of your manuscripts, and the paths they came from. Treat it like the manuscripts themselves.
 
-The `works/book` folder above is left over from the refused PDF intake on [How it works](How-It-Works#inputs-it-reads). In 0.1.0, `intake` makes the job folder and copies the snapshot before it finds it cannot read the file. So a refused intake leaves a folder with a `source.pdf` and no `job.json`. Delete it by hand.
+The refused PDF intake on [How it works](How-It-Works#inputs-it-reads) left nothing in the store. In 0.1.0 it left a `works/book` folder with a `source.pdf` and no `job.json`, because `intake` copied the snapshot before it found it could not read the file. Delete such a folder by hand.
 
 ## Deleting a job or a work
 

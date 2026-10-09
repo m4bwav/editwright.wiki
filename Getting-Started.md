@@ -16,7 +16,7 @@ editwright is a plugin with one skill. The skill is a folder: `SKILL.md` (the ru
 /plugin install editwright@editwright
 ```
 
-Not run for these pages, since it changes the agent's own settings. The plugin manifest passes `claude plugin validate .` (run on the `v0.1.0` checkout on 2026-10-08).
+Not run for these pages, since it changes the agent's own settings. The plugin manifest passes `claude plugin validate .` (run on the `v0.1.1` checkout on 2026-10-09).
 
 ### GitHub Copilot CLI
 
@@ -34,11 +34,11 @@ Not run for these pages.
 gh skill install m4bwav/editwright editwright
 ```
 
-This was run with gh 2.100.0 and `--dir` pointing at a scratch folder. It installed the skill from the latest release tag (`refs/tags/v0.1.0`), with `scripts/ew.py`, `kb/` and `references/` in place. Without `--dir`, gh picks the folder for your agent (`--agent`, `--scope`); run `gh skill install --help` for the list.
+This was run with gh 2.100.0 and `--dir` pointing at a scratch folder. It installed the skill from the latest release tag (`v0.1.1`, on 2026-10-09), with `scripts/ew.py`, `kb/` and `references/` in place. Without `--dir`, gh picks the folder for your agent (`--agent`, `--scope`); run `gh skill install --help` for the list.
 
 ### claude.ai and Claude Desktop
 
-Download `editwright.zip` from the [latest release](https://github.com/m4bwav/editwright/releases/latest), then go to Customize > Skills > Upload skill. The 0.1.0 zip holds 21 files under one `editwright/` folder, including `SKILL.md`, `scripts/ew.py` and the ten `kb/` files (listed on 2026-10-08). The upload itself was not tested for these pages.
+Download `editwright.zip` from the [latest release](https://github.com/m4bwav/editwright/releases/latest), then go to Customize > Skills > Upload skill. The 0.1.1 zip holds 21 files under one `editwright/` folder, including `SKILL.md`, `scripts/ew.py`, the ten `kb/` files and their `INDEX.md` (listed on 2026-10-09). The upload itself was not tested for these pages.
 
 ## A first job
 
@@ -56,12 +56,12 @@ To see what the script does on its own, copy `ew.py` into a folder with a story 
 
 ```console
 $ python3 ew.py --version
-editwright 0.1.0
+editwright 0.1.1
 ```
 
 ```console
 $ python3 ew.py --works works intake story.md --work the-salt-road --title "The Salt Road" --author "Test Author" --genre short-story --level full
-job: works/the-salt-road/jobs/20261008-1-full
+job: works/the-salt-road/jobs/20261009-1-full
 source sha256: cdfeb8dcbc53776821db0c623bac936ce182c087ee6980279f3cdf16854f0aff (snapshot source.md, read-only)
 clean.md: 133 words, 9 paragraphs; cleanup rules applied: 2 (cleanup-log.md); word check passed
 mode: human-authored; AI-word limit for short-story: 0 words / 0.0%

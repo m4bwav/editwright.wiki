@@ -118,7 +118,7 @@ CriticMarkup reads as plain text. GitHub and VS Code show the braces as typed. T
 
 ```console
 $ python3 ew.py --works works export the-salt-road
-wrote /tmp/demo/works/the-salt-road/jobs/20261008-1-full/review.docx: 4 tracked suggestion(s) and 5 comment(s) on a copy of clean.md
+wrote /tmp/demo/works/the-salt-road/jobs/20261009-1-full/review.docx: 4 tracked suggestion(s) and 5 comment(s) on a copy of clean.md
 left out (they overlap an earlier change; they are in suggestions.md): S-002
 open it in Word, or upload it to Google Drive and open with Google Docs; accepting there is the author's act
 ```

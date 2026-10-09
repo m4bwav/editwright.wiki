@@ -1,4 +1,4 @@
-The agent writes its suggestions as a JSON list and hands the file to `ew.py suggest`. The script checks every item and refuses the whole file if one is wrong, so nothing is half-saved. The skill's own copy of this format is `references/suggestion-format.md`.
+The agent writes its suggestions as a JSON list and hands the file to `ew.py suggest`. The script checks every item, saves the valid ones and lists the refused ones by item number. Fix those and run `suggest` again with the same file: items already saved are skipped. The skill's own copy of this format is `references/suggestion-format.md`.
 
 ## Fields
 
@@ -84,7 +84,7 @@ S-004 is there to show a refusal. In human-authored mode the skill should write 
 
 ## What may be a change
 
-A change is fine when it adds no words the author did not write. That covers a typo or spelling fix, an inflection or tense fix of the author's word, punctuation, a cut, or a reorder. The script counts these as the author's. The ledger for the file above shows each kind:
+A change is fine when it adds no words the author did not write. That covers a typo or spelling fix, an inflection or tense fix of the author's word, punctuation, a cut, or a reorder. Since 0.1.1 it also covers a fix between words people often confuse ("road" to "rode") and a swap to a word the author wrote close by. The script counts these as the author's; the exact rules are on [Provenance and AI-text rules](Provenance-and-AI-Text-Rules#how-words-are-counted). The ledger for the file above shows each kind:
 
 ```console
 $ cat works/the-salt-road/jobs/*/provenance-ledger.md
@@ -109,7 +109,7 @@ Anything else (a new word, phrase or sentence) is AI-written text. The format as
 
 ## When a quote is not found
 
-The quote must match `clean.md` character for character, after cleanup. A quote with one word wrong refuses the whole file:
+The quote must match `clean.md` character for character, after cleanup. A quote with one word wrong refuses that item:
 
 ```json
 [
@@ -124,14 +124,23 @@ The quote must match `clean.md` character for character, after cleanup. A quote 
 
 ```console
 $ python3 ew.py --works works suggest the-salt-road bad.json
-refused 1 suggestion(s); nothing saved:
-  - quote not found in the text: 'She saw the cart standing empty by the barn.'
+added 0 suggestion(s), 0 in total; 0 carry AI-written words
+refused 1 suggestion(s) (the others were saved); fix these and run suggest again with the same file:
+  - item 1: quote not found in the text: 'She saw the cart standing empty by the barn.'
+quotes must match `ew.py show` exactly, curly quotes and apostrophes included
 ```
 
-The script refuses a file for these too:
+The script refuses an item for these too:
 
 - a missing `level`, `category` or `problem`
 - a level outside the list
 - a `change` without a `quote`, or without `replace`
 - a `para` past the end of the text
 - a quote that appears more than once, with no `para` or `occurrence`
+
+### Running the same file again
+
+When `suggest` runs a file again, it skips an item that is already saved. It compares the level, category, `para`, quote and change, but not the problem. Two faults in 0.1.1, found while writing these pages and not yet fixed:
+
+- An item with a quote but no `para` is saved a second time. The saved copy has its `para` filled in, so it no longer matches the item in the file. Give every item a `para`, or send only the fixed items.
+- Two items with the same level, category and `para` and no quote or change count as one. The second is skipped with "skipped 1 already in suggestions.json". Give whole-piece notes different categories or a `para` each.

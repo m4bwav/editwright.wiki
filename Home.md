@@ -55,11 +55,11 @@ The whole run, from intake to the edited copy, is on [Commands](Commands).
 
 ## About these pages
 
-Every command on these pages was run against the 0.1.0 release (tag `v0.1.0`) on 2026-10-08. They ran on Linux (Ubuntu under WSL, Python 3.14.4), in a folder named `/tmp/demo` with the works store at `./works`. The story and essay are invented for the examples. On Windows the same commands print paths with `\`.
+Every command on these pages was run against the 0.1.1 release (tag `v0.1.1`) on 2026-10-09. They ran on Linux (Ubuntu under WSL, Python 3.14.4), in a folder named `/tmp/demo` with the works store at `./works`. The story and essay are invented for the examples. On Windows the same commands print paths with `\`.
 
 ## Links
 
 - [README](https://github.com/m4bwav/editwright#readme)
 - [CHANGELOG](https://github.com/m4bwav/editwright/blob/main/skills/editwright/CHANGELOG.md)
-- [Releases](https://github.com/m4bwav/editwright/releases): 0.1.0, published on 2026-10-09 at 03:34 UTC, is the current and only version.
+- [Releases](https://github.com/m4bwav/editwright/releases): 0.1.1, published on 2026-10-09 at 14:07 UTC, is the current version. 0.1.0 was published on 2026-10-09 at 03:34 UTC.
 - [Issues](https://github.com/m4bwav/editwright/issues)
