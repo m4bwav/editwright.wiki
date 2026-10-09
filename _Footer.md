@@ -1,0 +1,1 @@
+This wiki describes editwright 0.1.0 (tag v0.1.0, commit e7bd36e) and was last updated on 2026-10-08. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/editwright/issues).
