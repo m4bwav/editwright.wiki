@@ -63,3 +63,7 @@ Every command on these pages was run against the 0.1.1 release (tag `v0.1.1`) on
 - [CHANGELOG](https://github.com/m4bwav/editwright/blob/main/skills/editwright/CHANGELOG.md)
 - [Releases](https://github.com/m4bwav/editwright/releases): 0.1.1, published on 2026-10-09 at 14:07 UTC, is the current version. 0.1.0 was published on 2026-10-09 at 03:34 UTC.
 - [Issues](https://github.com/m4bwav/editwright/issues)
+
+## Works with
+
+How editwright fits with other plugins, and why each pair is worth installing together: [Works with](Works-with).

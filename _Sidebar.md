@@ -22,3 +22,4 @@ Elsewhere
 - [Knowledge base index](https://github.com/m4bwav/editwright/blob/main/skills/editwright/kb/INDEX.md)
 - [Releases](https://github.com/m4bwav/editwright/releases)
 - [Repository](https://github.com/m4bwav/editwright)
+- [Works with](Works-with)
