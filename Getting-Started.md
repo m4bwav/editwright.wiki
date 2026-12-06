@@ -1,3 +1,10 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. The plugin, as in [Install](#install) below. Nothing else is needed.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 editwright is a plugin with one skill. The skill is a folder: `SKILL.md` (the rules and the passes), `kb/` (editing knowledge the agent reads on demand), `references/suggestion-format.md` and `scripts/ew.py`. Every install route puts that folder where your agent looks for skills.
 
 ## What it needs
