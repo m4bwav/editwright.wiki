@@ -7,6 +7,7 @@ Using it
 - [Troubleshooting](Troubleshooting)
 - [How it works](How-It-Works)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Suggestion format](Suggestion-Format)
 - [Provenance and AI-text rules](Provenance-and-AI-Text-Rules)
 - [Delivery formats](Delivery-Formats)

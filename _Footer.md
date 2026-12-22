@@ -1,1 +1,1 @@
-This wiki describes editwright 0.1.1 (tag v0.1.1, commit 8d9a0d5) and was last updated on 2026-10-09. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/editwright/issues).
+This wiki describes editwright 0.1.1 (tag v0.1.1, commit 8d9a0d5) and was last updated on 2026-10-09. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/editwright/issues). The [command list](Command-List) is from 0.6.2.
