@@ -46,7 +46,7 @@ The whole run, from intake to the edited copy, is on [Commands](Commands).
 - [Getting started](Getting-Started): read first. Every install route, what it needs, and a first job from start to finish.
 - [How it works](How-It-Works): the five rules, and what the agent does at each step.
 - [Commands](Commands): the `ew.py` commands in use, each with a real run and its output.
-- [Command list](Command-List): every command of `ew.py` 0.6.2 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `ew.py` 0.6.3 with its options, from the tool's own help.
 - [Suggestion format](Suggestion-Format): the JSON the agent writes for `ew.py suggest`, field by field.
 - [Provenance and AI-text rules](Provenance-and-AI-Text-Rules): how AI-written words are counted, the limits, and the watermark and publishing rules behind them, with sources and dates.
 - [Delivery formats](Delivery-Formats): `suggestions.md`, `review.md` with CriticMarkup, and `review.docx` with tracked changes.
